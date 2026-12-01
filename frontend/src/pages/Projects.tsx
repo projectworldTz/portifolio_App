@@ -4,6 +4,7 @@ import Container from '@/components/common/Container'
 import PageHeader from '@/components/common/PageHeader'
 import Skeleton from '@/components/ui/Skeleton'
 import ProjectCard from '@/components/projects/ProjectCard'
+import { Stagger } from '@/components/motion/Reveal'
 import { useFetch } from '@/hooks/useFetch'
 import { listProjects } from '@/services/projects'
 
@@ -43,7 +44,7 @@ export default function Projects() {
               ))}
             </div>
           )}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger key={category} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {isLoading ? (
               Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-[28rem]" />)
             ) : visibleProjects?.length ? (
@@ -53,7 +54,7 @@ export default function Projects() {
                 <p className="text-neutral-500">No published work in this category yet.</p>
               </div>
             )}
-          </div>
+          </Stagger>
         </Container>
       </section>
     </>

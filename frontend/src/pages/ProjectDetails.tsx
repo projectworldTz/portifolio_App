@@ -1,16 +1,21 @@
+import { useCallback, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { FaArrowLeft, FaArrowUpRightFromSquare, FaCheck, FaGithub } from 'react-icons/fa6'
 import Seo from '@/components/common/Seo'
 import Container from '@/components/common/Container'
 import ContactButton from '@/components/common/ContactButton'
 import DemoCredentials from '@/components/projects/DemoCredentials'
+import ImageLightbox from '@/components/projects/ImageLightbox'
+import { projectName } from '@/components/projects/ProjectCard'
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 import Skeleton from '@/components/ui/Skeleton'
 import NotFound from '@/pages/NotFound'
 import { useFetch } from '@/hooks/useFetch'
 import { getProjectBySlug } from '@/services/projects'
 import { trackEvent } from '@/services/analytics'
-import { PROJECT_PROBLEMS } from '@/content/profile'
+import { PROJECT_CASES } from '@/content/profile'
+import { EASE_OUT } from '@/design/motion'
 import { renderInline, stripInline } from '@/utils/richText'
 
 function getYoutubeEmbedUrl(url: string): string | null {
@@ -24,6 +29,11 @@ const linkButton =
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>()
   const { data: project, isLoading, error } = useFetch(() => getProjectBySlug(slug!), [slug])
+  const [lightbox, setLightbox] = useState<number | null>(null)
+  const onLightboxChange = useCallback((i: number | null) => setLightbox(i), [])
+  const heroRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start end', 'end start'] })
+  const heroY = useTransform(scrollYProgress, [0, 1], [-24, 24])
 
   if (isLoading) {
     return (
@@ -40,12 +50,17 @@ export default function ProjectDetails() {
   }
 
   const embedUrl = project.demo_video_url ? getYoutubeEmbedUrl(project.demo_video_url) : null
-  const problem = PROJECT_PROBLEMS[project.slug]
+  const caseStudy = PROJECT_CASES[project.slug]
+  const name = projectName(project)
+  const gallery = [
+    ...(project.thumbnail ? [{ url: project.thumbnail, alt: `${name} screenshot` }] : []),
+    ...project.images.map((image) => ({ url: image.url, alt: image.alt_text ?? `${name} screenshot` })),
+  ]
   const features = project.features ?? []
 
   return (
     <>
-      <Seo title={project.title} description={stripInline(project.short_description)} image={project.thumbnail} type="article" />
+      <Seo title={`${name} — case study`} description={stripInline(project.short_description)} image={project.thumbnail} type="article" />
 
       <article className="pb-24 pt-10 sm:pt-14">
         <Container>
@@ -53,9 +68,12 @@ export default function ProjectDetails() {
             <FaArrowLeft size={11} /> All projects
           </Link>
 
-          <header className="mt-8 max-w-3xl">
-            {project.category && <p className="font-mono text-xs uppercase tracking-[0.16em] text-indigo-600">{project.category.name}</p>}
-            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-6xl">{project.title}</h1>
+          <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE_OUT }} className="mt-8 max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-indigo-600">
+              Case study{project.category && <span className="text-neutral-400"> · {project.category.name}</span>}
+            </p>
+            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-[-0.05em] text-neutral-950 sm:text-6xl">{name}</h1>
+            {caseStudy && <p className="mt-3 text-sm font-medium text-neutral-500">Built for: {caseStudy.audience}</p>}
             <p className="mt-5 text-pretty text-lg leading-8 text-neutral-600">{renderInline(project.short_description)}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               {project.demo_url && (
@@ -81,26 +99,36 @@ export default function ProjectDetails() {
                 </a>
               )}
             </div>
-          </header>
+          </motion.header>
 
           {project.thumbnail && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              ref={heroRef}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }}
               className="surface mt-12 overflow-hidden rounded-2xl p-1.5"
             >
-              <img src={project.thumbnail} alt={`${project.title} screenshot`} decoding="async" fetchPriority="high" className="aspect-video w-full rounded-xl bg-neutral-100 object-contain" />
+              <button type="button" onClick={() => setLightbox(0)} className="group relative block w-full overflow-hidden rounded-xl bg-neutral-100" aria-label="Enlarge screenshot">
+                <motion.img style={{ y: heroY }} src={project.thumbnail} alt={`${name} screenshot`} decoding="async" fetchPriority="high" className="aspect-video w-full scale-[1.06] object-contain" />
+                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-neutral-950/80 px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">Click to enlarge</span>
+              </button>
             </motion.div>
           )}
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_20rem]">
             <div className="min-w-0 space-y-14">
-              {problem && (
-                <section aria-labelledby="problem-title">
-                  <h2 id="problem-title" className="font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">The problem</h2>
-                  <p className="mt-4 text-xl leading-9 tracking-[-0.01em] text-neutral-900">{problem}</p>
-                </section>
+              {caseStudy && (
+                <Reveal as="section" className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-neutral-900/[0.08] bg-white p-6">
+                    <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">Business problem</h2>
+                    <p className="mt-3 leading-7 text-neutral-800">{caseStudy.problem}</p>
+                  </div>
+                  <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-6">
+                    <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-indigo-700">Technical solution</h2>
+                    <p className="mt-3 leading-7 text-neutral-800">{caseStudy.solution}</p>
+                  </div>
+                </Reveal>
               )}
 
               {project.description && (
@@ -115,14 +143,14 @@ export default function ProjectDetails() {
                   <h2 id="features-title" className="font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">
                     Main functionality <span className="text-neutral-400">· {features.length}</span>
                   </h2>
-                  <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  <Stagger as="ul" className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                     {features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-[0.95rem] leading-6 text-neutral-800">
+                      <StaggerItem as="li" key={feature} className="flex items-start gap-3 text-[0.95rem] leading-6 text-neutral-800">
                         <FaCheck size={11} className="mt-1.5 shrink-0 text-indigo-600" />
                         {feature}
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </Stagger>
                 </section>
               )}
 
@@ -149,15 +177,22 @@ export default function ProjectDetails() {
                 <section aria-labelledby="gallery-title">
                   <h2 id="gallery-title" className="font-mono text-xs uppercase tracking-[0.16em] text-neutral-500">Screenshots</h2>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    {project.images.map((image) => (
-                      <img
+                    {project.images.map((image, i) => (
+                      <button
                         key={image.id}
-                        src={image.url}
-                        alt={image.alt_text ?? `${project.title} screenshot`}
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-video w-full rounded-xl border border-neutral-900/[0.08] bg-white object-contain"
-                      />
+                        type="button"
+                        onClick={() => setLightbox(i + (project.thumbnail ? 1 : 0))}
+                        aria-label={`Enlarge ${image.alt_text ?? 'screenshot'}`}
+                        className="group overflow-hidden rounded-xl border border-neutral-900/[0.08] bg-white"
+                      >
+                        <img
+                          src={image.url}
+                          alt={image.alt_text ?? `${name} screenshot`}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-video w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </button>
                     ))}
                   </div>
                 </section>
@@ -219,6 +254,7 @@ export default function ProjectDetails() {
           </div>
         </Container>
       </article>
+      <ImageLightbox images={gallery} index={lightbox} onChange={onLightboxChange} />
     </>
   )
 }

@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub, FaKey } from 'react-icons/fa6'
 import type { Project } from '@/types'
-import { PROJECT_PROBLEMS } from '@/content/profile'
+import { PROJECT_CASES } from '@/content/profile'
+import { staggerItem } from '@/components/motion/Reveal'
 import { trackEvent } from '@/services/analytics'
 import { renderInline } from '@/utils/richText'
 
@@ -14,46 +15,51 @@ interface ProjectCardProps {
   featured?: boolean
 }
 
+/** Display name: the case-study name when available, otherwise the record title. */
+export function projectName(project: Project): string {
+  return PROJECT_CASES[project.slug]?.name ?? project.title
+}
+
+/**
+ * Project card. Animates as part of a parent <Stagger> group. Hovering the
+ * screenshot slowly pans it, previewing more of the application.
+ */
 export default function ProjectCard({ project, detailed = false }: ProjectCardProps) {
-  const problem = PROJECT_PROBLEMS[project.slug]
+  const caseStudy = PROJECT_CASES[project.slug]
+  const name = projectName(project)
   const features = project.features ?? []
   const visibleFeatures = features.slice(0, 6)
   const remaining = features.length - visibleFeatures.length
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="surface surface-hover group relative flex flex-col overflow-hidden rounded-2xl"
-    >
+    <motion.article variants={staggerItem} className="surface surface-hover group relative flex flex-col overflow-hidden rounded-2xl">
       <Link
         to={`/projects/${project.slug}`}
         className="relative block overflow-hidden border-b border-neutral-900/[0.06] bg-neutral-100"
-        aria-label={`View ${project.title} details`}
+        aria-label={`Open the ${name} case study`}
         tabIndex={-1}
       >
         {project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={`${project.title} screenshot`}
+            alt={`${name} screenshot`}
             loading="lazy"
             decoding="async"
-            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="preview-pan aspect-[16/10] w-full object-cover"
           />
         ) : (
           <div className="dot-grid flex aspect-[16/10] items-end p-6">
-            <span className="text-2xl font-semibold tracking-[-0.03em] text-neutral-400">{project.title}</span>
+            <span className="text-2xl font-semibold tracking-[-0.03em] text-neutral-400">{name}</span>
           </div>
         )}
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-neutral-950/85 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          View case study <FaArrowRight size={9} />
+        </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          {project.category && (
-            <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-indigo-600">{project.category.name}</span>
-          )}
+          {project.category && <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-indigo-600">{project.category.name}</span>}
           {project.has_demo_credentials && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.68rem] font-semibold text-emerald-700">
               <FaKey size={8} /> Demo login
@@ -63,15 +69,15 @@ export default function ProjectCard({ project, detailed = false }: ProjectCardPr
 
         <h3 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-neutral-950">
           <Link to={`/projects/${project.slug}`} className="after:absolute after:inset-0">
-            {project.title}
+            {name}
           </Link>
         </h3>
         <p className="mt-3 text-sm leading-6 text-neutral-600 sm:text-[0.95rem] sm:leading-7">{renderInline(project.short_description)}</p>
 
-        {detailed && problem && (
+        {detailed && caseStudy && (
           <div className="mt-5 rounded-xl bg-neutral-900/[0.03] p-4">
             <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-neutral-500">Problem it solves</p>
-            <p className="mt-1.5 text-sm leading-6 text-neutral-700">{problem}</p>
+            <p className="mt-1.5 text-sm leading-6 text-neutral-700">{caseStudy.problem}</p>
           </div>
         )}
 
@@ -86,7 +92,7 @@ export default function ProjectCard({ project, detailed = false }: ProjectCardPr
                 </li>
               ))}
             </ul>
-            {remaining > 0 && <p className="mt-2 text-xs text-neutral-500">+ {remaining} more in the full project view</p>}
+            {remaining > 0 && <p className="mt-2 text-xs text-neutral-500">+ {remaining} more in the case study</p>}
           </div>
         )}
 
@@ -103,7 +109,7 @@ export default function ProjectCard({ project, detailed = false }: ProjectCardPr
         <div aria-hidden className="flex-1" />
         <div className="relative z-10 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-neutral-900/[0.06] pt-5">
           <Link to={`/projects/${project.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-950">
-            Project details <FaArrowRight size={11} className="transition-transform duration-300 group-hover:translate-x-1" />
+            Case study <FaArrowRight size={11} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           {project.demo_url && (
             <a

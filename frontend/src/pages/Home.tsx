@@ -1,5 +1,6 @@
 import Seo from '@/components/common/Seo'
 import Hero from '@/components/home/Hero'
+import WhatIDoSection from '@/components/cv/WhatIDoSection'
 import AboutSection from '@/components/cv/AboutSection'
 import ExperienceSection from '@/components/cv/ExperienceSection'
 import SkillsSection from '@/components/cv/SkillsSection'
@@ -10,7 +11,7 @@ import TestimonialsSection from '@/components/home/TestimonialsSection'
 import { useSectionViewTracking } from '@/hooks/useSiteTracking'
 import { PROFILE } from '@/content/profile'
 
-const TRACKED_SECTIONS = ['about', 'experience', 'education', 'skills', 'projects', 'services', 'contact']
+const TRACKED_SECTIONS = ['what-i-do', 'about', 'education', 'skills', 'experience', 'projects', 'services', 'contact']
 
 const PERSON_SCHEMA = {
   '@context': 'https://schema.org',
@@ -37,10 +38,12 @@ export default function Home() {
         description={`${PROFILE.name} is a Software Developer, Systems Analyst and Business Technology Professional in Dar es Salaam, Tanzania, building business management systems, web applications and process automation.`}
         jsonLd={PERSON_SCHEMA}
       />
+      {/* The page reads as a story: who → what → background → capabilities → experience → work → services → contact */}
       <Hero />
+      <WhatIDoSection />
       <AboutSection />
-      <ExperienceSection />
       <SkillsSection />
+      <ExperienceSection />
       <ProjectsSection />
       <TestimonialsSection />
       <ServicesSection />

@@ -3,24 +3,24 @@ import { FaArrowRight, FaGithub } from 'react-icons/fa6'
 import Section from '@/components/cv/Section'
 import Skeleton from '@/components/ui/Skeleton'
 import ProjectCard from '@/components/projects/ProjectCard'
-import { useFetch } from '@/hooks/useFetch'
-import { listProjects } from '@/services/projects'
+import { Stagger } from '@/components/motion/Reveal'
+import { showcaseProjects, useProjects } from '@/hooks/useProjects'
 import { PROFILE } from '@/content/profile'
 import { trackEvent } from '@/services/analytics'
 
+/** Chapter 6: software solutions built under ProjectWorldTZ. */
 export default function ProjectsSection() {
-  const { data: projects, isLoading, error } = useFetch(() => listProjects({ sort: 'featured' }), [])
-  const showcase = (projects ?? []).filter((project) => project.is_featured)
-  const list = showcase.length > 0 ? showcase : projects ?? []
+  const { projects, isLoading, error } = useProjects()
+  const list = showcaseProjects(projects)
 
   return (
     <Section
       id="projects"
       index="04"
-      eyebrow="Software portfolio"
+      eyebrow="Software solutions"
       title="Products built under ProjectWorldTZ."
-      intro="Business systems designed and developed for real operational needs — schools, retail, hospitality, photography and logistics."
       tone="muted"
+      intro="Business systems designed and developed for real operational needs. Open any project for the full case study."
       aside={
         <div className="flex shrink-0 flex-wrap gap-2">
           <a
@@ -55,11 +55,11 @@ export default function ProjectsSection() {
           </Link>
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <Stagger className="grid gap-6 md:grid-cols-2">
           {list.map((project) => (
             <ProjectCard key={project.id} project={project} detailed />
           ))}
-        </div>
+        </Stagger>
       )}
     </Section>
   )

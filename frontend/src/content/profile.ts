@@ -151,30 +151,89 @@ export const EDUCATION = {
   ],
 }
 
+export interface SkillApplication {
+  /** The skill(s) this explains. */
+  skill: string
+  /** Where and how it is actually used — factual, tied to real work. */
+  detail: string
+}
+
 export interface SkillGroup {
+  id: string
   title: string
+  shortTitle: string
   description: string
   skills: string[]
+  applications: SkillApplication[]
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
+    id: 'development',
     title: 'Programming & Development',
+    shortTitle: 'Development',
     description: 'Building web applications from the database to the interface.',
     skills: ['PHP', 'Laravel', 'JavaScript', 'React', 'HTML5', 'CSS3'],
+    applications: [
+      {
+        skill: 'PHP & Laravel',
+        detail:
+          'The core stack behind the ProjectWorldTZ business systems — SchoolHub, Dukani POS, PhotoHub, the hotel and logistics systems — and the framework I teach at Power Computer Training Limited.',
+      },
+      {
+        skill: 'JavaScript & React',
+        detail: 'Interactive, responsive interfaces in the browser — this portfolio and its admin dashboard are built with React.',
+      },
+      {
+        skill: 'HTML5 & CSS3',
+        detail: 'Responsive layouts so the systems work on desktop computers, tablets and phones without separate apps.',
+      },
+    ],
   },
   {
+    id: 'databases',
     title: 'Databases',
+    shortTitle: 'Databases',
     description: 'Structuring business data so it stays accurate and easy to report on.',
     skills: ['MySQL', 'Database Design', 'SQL'],
+    applications: [
+      {
+        skill: 'Database design',
+        detail:
+          'Modelling real operations — students and fees, products and stock, bookings and galleries, job files and shipments — into consistent relational schemas.',
+      },
+      {
+        skill: 'MySQL & SQL',
+        detail: 'The data layer of the business systems I build, and a core part of the database course I teach.',
+      },
+    ],
   },
   {
+    id: 'bi',
     title: 'Business Intelligence & Productivity',
+    shortTitle: 'Data & BI',
     description: 'Turning operational data into reports people can act on.',
     skills: ['Advanced Microsoft Excel', 'Power Query', 'PivotTables', 'Power BI', 'Report Automation'],
+    applications: [
+      {
+        skill: 'Advanced Excel, Power Query & PivotTables',
+        detail:
+          'Taught at Power Computer Training Limited and delivered to clearing and forwarding staff at Access World Tanzania; also applied to data tasks during the HESLB internship.',
+      },
+      {
+        skill: 'Power BI',
+        detail: 'Taught at Power Computer Training Limited for data analysis, dashboards and reporting.',
+      },
+      {
+        skill: 'Report automation',
+        detail: 'Reducing repetitive manual reporting — a focus of the Access World training, and the purpose of the reporting modules in the systems I build.',
+      },
+    ],
   },
   {
+    id: 'analysis',
     title: 'Systems & Analysis',
+    shortTitle: 'Systems & Analysis',
     description: 'Understanding the problem properly before building the solution.',
     skills: [
       'Systems Analysis and Design',
@@ -184,11 +243,41 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'System Implementation',
       'Software Testing',
     ],
+    applications: [
+      {
+        skill: 'Requirements & process analysis',
+        detail: 'Every ProjectWorldTZ system starts with understanding how the client works today — their workflow, records and reporting needs.',
+      },
+      {
+        skill: 'Systems Analysis and Design',
+        detail: 'Taught as a course at Power Computer Training Limited, and applied when scoping and modelling each client system.',
+      },
+      {
+        skill: 'Implementation & testing',
+        detail: 'Deploying systems to production, testing them with real workflows, and supporting users after launch.',
+      },
+    ],
   },
   {
+    id: 'professional',
     title: 'Professional Skills',
+    shortTitle: 'Professional',
     description: 'Working effectively with clients, users and learners.',
     skills: ['Technical Training', 'IT Support', 'Problem Solving', 'Technical Communication', 'Client Requirements Analysis'],
+    applications: [
+      {
+        skill: 'Technical training',
+        detail: 'Ongoing at Power Computer Training Limited since February 2024, plus the Advanced Excel engagement at Access World Tanzania.',
+      },
+      {
+        skill: 'IT support',
+        detail: 'Supporting IT operations at PCTL, technical support exposure during the HESLB internship, and post-deployment support for clients.',
+      },
+      {
+        skill: 'Client communication',
+        detail: 'Explaining options and trade-offs to non-technical business owners, from first discussion through delivery.',
+      },
+    ],
   },
 ]
 
@@ -298,22 +387,82 @@ export const JOURNEY = [
   },
 ]
 
-/**
- * The business problem each product addresses, keyed by project slug.
- * Feature lists, links and screenshots come from the live project records.
- */
-export const PROJECT_PROBLEMS: Record<string, string> = {
-  'school-management-system':
-    'Schools often manage students, fees, examinations and attendance across paper records and disconnected spreadsheets. SchoolHub brings these processes into one platform and automates routine academic work.',
-  'dukani-software-pos':
-    'Retail shops need accurate sales records and stock levels without manual counting. Dukani handles cashier operations, inventory and reporting in one system with role-based access.',
-  photohub:
-    'Photography businesses juggle bookings, client communication and photo delivery across separate tools. PhotoHub manages the studio’s operations and delivers galleries to clients digitally.',
-  'multi-hotel-system':
-    'Hotel operators need a clear view of rooms, reservations and guests — especially across several properties. This system centralises hotel operations in one dashboard.',
-  'clearing-and-forwarding-company':
-    'Clearing and forwarding operations involve many parties, documents and job files. This system organises those workflows and the records behind them in one place.',
+export interface ProjectCase {
+  /** Short display name used on cards/case studies when the record title is generic. */
+  name?: string
+  audience: string
+  problem: string
+  /** How the system addresses the problem — derived from its implemented features. */
+  solution: string
 }
+
+/**
+ * Case-study narrative keyed by project slug. Feature lists, technologies,
+ * links and screenshots come from the live project records (admin-managed).
+ */
+export const PROJECT_CASES: Record<string, ProjectCase> = {
+  'school-management-system': {
+    name: 'SchoolHub',
+    audience: 'Schools and school groups',
+    problem:
+      'Schools often manage students, fees, examinations and attendance across paper records and disconnected spreadsheets, which makes report cards slow to produce and finances hard to track.',
+    solution:
+      'One web platform covering academics, finance, staff and communication: fee tracking, examinations with automated report cards, attendance, timetables, promotion, payroll and inventory — with role-based access for administrators, teachers and parents and an AI-powered school assistant.',
+  },
+  'dukani-software-pos': {
+    name: 'Dukani POS',
+    audience: 'Retail shops and multi-branch businesses',
+    problem:
+      'Retail shops need accurate sales records and stock levels without manual counting, and owners need to see profit and performance without waiting for end-of-month paperwork.',
+    solution:
+      'A point-of-sale and retail management system with barcode and QR scanning, automatic stock updates and reorder alerts, purchases, expenses, customer credit, returns, and sales and profit reporting — with separate owner, manager, cashier and storekeeper roles across branches.',
+  },
+  photohub: {
+    name: 'PhotoHub',
+    audience: 'Photography studios and photographers',
+    problem:
+      'Photography businesses juggle bookings, client communication, payments and photo delivery across separate tools, which makes it easy to lose track of sessions and deliveries.',
+    solution:
+      'A studio management system that brings together clients, session booking and calendars, photo projects, invoices and payments, and client galleries for digital photo delivery — with reporting on revenue, expenses and profit.',
+  },
+  'multi-hotel-system': {
+    name: 'Hotel Management System',
+    audience: 'Hotels and multi-property operators',
+    problem:
+      'Hotel operators need a clear, current view of rooms, reservations and guests — and it gets harder when they run several properties or branches.',
+    solution:
+      'A centralised dashboard for multiple hotels with online and walk-in reservations, real-time room availability, check-in and check-out, guest profiles and a reception dashboard.',
+  },
+  'clearing-and-forwarding-company': {
+    name: 'Logistics Management System',
+    audience: 'Clearing and forwarding companies',
+    problem:
+      'Clearing and forwarding operations involve many parties — clients, shipping lines, airlines, transporters, ports, agents and brokers — and a lot of documentation per job.',
+    solution:
+      'A workflow system built around job files, with records for every party involved, a customer portal, branch and staff management, and role and permission control.',
+  },
+  'yanga-intelligence-360': {
+    name: 'Yanga Intelligence 360',
+    audience: 'Football clubs and technical staff',
+    problem:
+      'Scouting and match analysis rely on scattered notes, video and statistics, which makes it hard to compare players and act on performance data.',
+    solution:
+      'A football intelligence platform for player scouting, match and video analysis, performance tracking, player comparison and data-driven reports, with role-based access for club staff.',
+  },
+}
+
+/** Back-compat: problem statements only. */
+export const PROJECT_PROBLEMS: Record<string, string> = Object.fromEntries(
+  Object.entries(PROJECT_CASES).map(([slug, item]) => [slug, item.problem]),
+)
+
+/**
+ * Professional statistics. Only verifiable values: project count comes from the
+ * live records; the rest are derived from the experience above.
+ */
+export const TEACHING_SINCE = new Date(2024, 1, 1) // February 2024 — Power Computer Training Limited
+export const INDUSTRIES_SERVED = ['Education', 'Retail', 'Hospitality', 'Photography', 'Logistics']
+export const TRAINING_ENGAGEMENTS = ['Power Computer Training Limited', 'Access World Tanzania']
 
 /** Concise project list for the printable / PDF CV (mirrors the live project records). */
 export const CV_PROJECTS = [

@@ -24,8 +24,8 @@ export default function About() {
         </div>
       </PageHeader>
       <AboutSection />
-      <ExperienceSection />
       <SkillsSection />
+      <ExperienceSection />
     </>
   )
 }

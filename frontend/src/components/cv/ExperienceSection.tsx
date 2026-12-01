@@ -1,30 +1,52 @@
-import { motion } from 'framer-motion'
-import { FaGraduationCap } from 'react-icons/fa6'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import Section from '@/components/cv/Section'
 import CvDownloadButton from '@/components/cv/CvDownloadButton'
-import { EXPERIENCE, EDUCATION } from '@/content/profile'
+import { EXPERIENCE } from '@/content/profile'
+import { DURATION, EASE_OUT, VIEWPORT } from '@/design/motion'
 
+/** Chapter 5: professional experience as a timeline whose rail fills while you read. */
 export default function ExperienceSection() {
+  const listRef = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
+
   return (
     <Section
       id="experience"
-      index="02"
-      eyebrow="Work experience"
+      index="03"
+      eyebrow="Professional experience"
       title="Experience across development, consulting and training."
       intro="Hands-on delivery of business software, alongside teaching the same skills to others."
-      tone="muted"
       aside={<CvDownloadButton variant="secondary" label="Download full CV" source="experience" className="shrink-0" />}
     >
-      <ol className="relative space-y-6">
-        {EXPERIENCE.map((job, index) => (
+      <ol ref={listRef} className="relative space-y-6 pl-8 sm:pl-12">
+        {/* Timeline rail: grey track + indigo progress that follows scrolling */}
+        <span aria-hidden className="absolute bottom-3 left-[7px] top-3 w-px bg-neutral-900/10 sm:left-[11px]" />
+        <motion.span
+          aria-hidden
+          style={{ scaleY: progress }}
+          className="absolute bottom-3 left-[7px] top-3 w-px origin-top bg-indigo-500 sm:left-[11px]"
+        />
+
+        {EXPERIENCE.map((job) => (
           <motion.li
             key={job.id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5, delay: index * 0.04 }}
+            viewport={VIEWPORT}
+            transition={{ duration: DURATION.base, ease: EASE_OUT }}
+            className="relative"
           >
-            <article className="grid gap-6 rounded-2xl border border-neutral-900/[0.08] bg-white p-6 sm:p-8 lg:grid-cols-[.8fr_1.6fr] lg:gap-10">
+            <motion.span
+              aria-hidden
+              initial={{ scale: 0.4, backgroundColor: '#ffffff' }}
+              whileInView={{ scale: 1, backgroundColor: '#4f46e5' }}
+              viewport={{ once: true, margin: '-35% 0px -45% 0px' }}
+              transition={{ duration: 0.35, ease: EASE_OUT }}
+              className="absolute -left-8 top-7 h-[15px] w-[15px] rounded-full border-2 border-indigo-500 ring-4 ring-[#f7f7f5] sm:-left-12 sm:top-8 sm:h-[23px] sm:w-[23px] sm:border-[3px]"
+            />
+            <article className="surface-hover grid gap-6 rounded-2xl border border-neutral-900/[0.08] bg-white p-6 sm:p-8 lg:grid-cols-[.8fr_1.6fr] lg:gap-10">
               <header>
                 <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-indigo-600">{job.period}</p>
                 <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-neutral-950">{job.role}</h3>
@@ -56,31 +78,6 @@ export default function ExperienceSection() {
           </motion.li>
         ))}
       </ol>
-
-      <div id="education" className="mt-16 scroll-mt-24">
-        <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">Education</h3>
-        <article className="mt-6 grid gap-8 rounded-2xl border border-neutral-900/[0.08] bg-white p-6 sm:p-8 lg:grid-cols-[.8fr_1.6fr] lg:gap-10">
-          <header>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <FaGraduationCap size={18} />
-            </span>
-            <p className="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-indigo-600">Graduated {EDUCATION.year}</p>
-            <h4 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em] text-neutral-950">{EDUCATION.degree}</h4>
-            <p className="mt-1 font-medium text-neutral-700">{EDUCATION.institution}</p>
-          </header>
-          <div>
-            <p className="leading-7 text-neutral-700">{EDUCATION.description}</p>
-            <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              {EDUCATION.relevance.map((item) => (
-                <div key={item.area}>
-                  <dt className="text-sm font-semibold text-neutral-950">{item.area}</dt>
-                  <dd className="mt-1 text-sm leading-6 text-neutral-600">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </article>
-      </div>
     </Section>
   )
 }
