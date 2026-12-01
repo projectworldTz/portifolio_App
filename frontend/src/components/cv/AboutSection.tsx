@@ -17,13 +17,14 @@ export default function AboutSection() {
   return (
     <Section id="about" index="01" eyebrow="Professional background" title="Business understanding, translated into working software.">
       <div className="grid gap-10 lg:grid-cols-[1.35fr_.65fr] lg:gap-16">
-        <Reveal className="space-y-5 text-pretty text-base leading-8 text-neutral-700 sm:text-[1.05rem]">
+        {/* Paragraphs reveal one after another as the reader arrives */}
+        <Stagger className="space-y-5 text-pretty text-base leading-8 text-neutral-700 sm:text-[1.05rem]">
           {PROFESSIONAL_PROFILE.map((paragraph, i) => (
-            <p key={i} className={i === 0 ? 'text-lg leading-8 text-neutral-900 sm:text-xl sm:leading-9' : ''}>
+            <StaggerItem as="p" key={i} className={i === 0 ? 'text-lg leading-8 text-neutral-900 sm:text-xl sm:leading-9' : ''}>
               {paragraph}
-            </p>
+            </StaggerItem>
           ))}
-        </Reveal>
+        </Stagger>
 
         <Reveal delay={0.1} from="right" className="h-fit">
           <dl className="divide-y divide-neutral-900/[0.07] rounded-2xl border border-neutral-900/[0.08] bg-white">

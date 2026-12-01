@@ -139,3 +139,22 @@ export function CountUp({ value, suffix = '', className }: { value: number; suff
     </span>
   )
 }
+
+/**
+ * Image reveal: the content wipes in from the bottom edge once, when visible.
+ * Uses clip-path (no layout shift) and falls back to a plain fade when motion is reduced.
+ */
+export function ClipReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.4 }}
+      whileInView={reduce ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+      viewport={VIEWPORT}
+      transition={{ duration: DURATION.slow, delay, ease: EASE_OUT }}
+    >
+      {children}
+    </motion.div>
+  )
+}

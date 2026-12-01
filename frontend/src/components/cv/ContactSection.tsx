@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { FaArrowUpRightFromSquare, FaEnvelope, FaGithub, FaGlobe, FaLocationDot, FaWhatsapp } from 'react-icons/fa6'
+import { FaArrowRight, FaArrowUpRightFromSquare, FaEnvelope, FaGithub, FaGlobe, FaLocationDot, FaWhatsapp } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import Section from '@/components/cv/Section'
 import CvDownloadButton from '@/components/cv/CvDownloadButton'
@@ -124,7 +124,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
             <p className="mt-1 text-sm leading-6 text-neutral-600">Download the PDF or open the print-friendly version.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <CvDownloadButton variant="compact" label="Download PDF" source="contact" />
-              <a href="/cv" className="inline-flex items-center rounded-full border border-neutral-900/10 px-4 py-2.5 text-sm font-semibold text-neutral-800 transition-colors hover:border-neutral-900/25">
+              <a href="/cv" className="btn btn-secondary px-4 py-2.5">
                 View printable CV
               </a>
             </div>
@@ -156,12 +156,16 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
             {errors.message && <p id="contact-message-error" className="mt-1.5 text-xs text-red-600">{errors.message}</p>}
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSubmitting ? 'Sending…' : 'Send message'}
+            <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="btn btn-primary px-6 py-3 disabled:cursor-not-allowed disabled:opacity-70">
+              {isSubmitting ? (
+                <>
+                  <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" /> Sending…
+                </>
+              ) : (
+                <>
+                  Send message <FaArrowRight size={11} className="btn-arrow btn-arrow-right" />
+                </>
+              )}
             </button>
             {sent && <p role="status" className="text-sm text-emerald-700">Thank you — your message has been received.</p>}
           </div>

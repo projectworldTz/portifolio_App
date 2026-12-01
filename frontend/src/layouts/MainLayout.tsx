@@ -15,7 +15,12 @@ export default function MainLayout() {
     // reducedMotion="user": transform/scale animations are skipped for visitors
     // who ask their OS for reduced motion; content still fades in and stays readable.
     <MotionConfig reducedMotion="user">
-      <div className="site-canvas flex min-h-svh flex-col font-display text-neutral-950 antialiased">
+      <div className="site-canvas relative isolate flex min-h-svh flex-col font-display text-neutral-950 antialiased">
+        {/* Very subtle ambient light behind the whole site (GPU transforms only; static when motion is reduced) */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="ambient-b absolute -right-40 top-[30%] h-[34rem] w-[34rem] rounded-full bg-indigo-200/20 blur-3xl" />
+          <div className="ambient-a absolute -left-40 bottom-[-10%] h-[30rem] w-[30rem] rounded-full bg-sky-200/20 blur-3xl" />
+        </div>
         <a href="#main-content" className="skip-link rounded-full bg-neutral-950 px-4 py-2 text-sm font-semibold text-white">
           Skip to content
         </a>

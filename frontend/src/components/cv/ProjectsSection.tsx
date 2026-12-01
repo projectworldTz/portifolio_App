@@ -28,15 +28,15 @@ export default function ProjectsSection() {
             target="_blank"
             rel="noreferrer"
             onClick={() => trackEvent('github_click', 'projects-section')}
-            className="inline-flex items-center gap-2 rounded-full border border-neutral-900/10 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-900 transition-colors hover:border-neutral-900/25"
+            className="btn btn-secondary px-4 py-2.5"
           >
             <FaGithub size={14} /> GitHub
           </a>
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+            className="btn btn-primary px-4 py-2.5"
           >
-            All projects <FaArrowRight size={11} className="transition-transform group-hover:translate-x-0.5" />
+            All projects <FaArrowRight size={11} className="btn-arrow btn-arrow-right" />
           </Link>
         </div>
       }

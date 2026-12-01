@@ -109,9 +109,14 @@ export default function SkillsSection() {
               transition={{ duration: DURATION.fast + 0.1, ease: EASE_OUT }}
             >
               <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <motion.span
+                  initial={{ rotate: -20, scale: 0.7, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-50 to-sky-50 text-indigo-600 ring-1 ring-indigo-100"
+                >
                   <ActiveIcon size={17} />
-                </span>
+                </motion.span>
                 <div>
                   <h3 className="text-xl font-semibold tracking-[-0.02em] text-neutral-950">{active.title}</h3>
                   <p className="mt-1 text-sm text-neutral-500">{active.description}</p>
@@ -134,11 +139,20 @@ export default function SkillsSection() {
 
               <h4 className="mt-8 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-neutral-500">In practice</h4>
               <dl className="mt-4 divide-y divide-neutral-900/[0.06] border-t border-neutral-900/[0.06]">
-                {active.applications.map((item) => (
-                  <div key={item.skill} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                    <dt className="text-sm font-semibold text-neutral-950">{item.skill}</dt>
-                    <dd className="text-sm leading-6 text-neutral-600">{item.detail}</dd>
-                  </div>
+                {active.applications.map((item, i) => (
+                  <motion.div
+                    key={item.skill}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: 0.15 + i * 0.07, ease: EASE_OUT }}
+                    className="group -mx-3 grid gap-1 rounded-xl px-3 py-4 transition-colors duration-300 hover:bg-indigo-50/60 sm:grid-cols-[13rem_1fr] sm:gap-6"
+                  >
+                    <dt className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
+                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-indigo-300 transition-all duration-300 group-hover:w-3 group-hover:bg-indigo-500" />
+                      {item.skill}
+                    </dt>
+                    <dd className="text-sm leading-6 text-neutral-600 transition-colors group-hover:text-neutral-800">{item.detail}</dd>
+                  </motion.div>
                 ))}
               </dl>
             </motion.div>

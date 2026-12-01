@@ -31,8 +31,24 @@ const MessagesAdmin = lazy(() => import('@/pages/admin/MessagesAdmin'))
 const SettingsAdmin = lazy(() => import('@/pages/admin/SettingsAdmin'))
 const AnalyticsAdmin = lazy(() => import('@/pages/admin/AnalyticsAdmin'))
 
+/** Shown while a lazily-loaded page downloads: a slim top progress bar and a content skeleton. */
 function PageFallback() {
-  return <div className="flex min-h-[50vh] items-center justify-center text-neutral-400">Loading…</div>
+  return (
+    <div role="status" aria-label="Loading page" className="min-h-[60vh]">
+      <div className="fixed inset-x-0 top-0 z-[70] h-0.5 overflow-hidden bg-indigo-100">
+        <div className="route-progress h-full w-full origin-left bg-indigo-500" />
+      </div>
+      <div className="mx-auto max-w-6xl animate-pulse px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="h-3 w-28 rounded-full bg-neutral-900/[0.06]" />
+        <div className="mt-6 h-12 w-3/4 rounded-2xl bg-neutral-900/[0.06]" />
+        <div className="mt-4 h-5 w-1/2 rounded-full bg-neutral-900/[0.05]" />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="h-72 rounded-2xl bg-neutral-900/[0.05]" />
+          <div className="h-72 rounded-2xl bg-neutral-900/[0.05]" />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function AppRoutes() {

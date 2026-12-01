@@ -23,8 +23,7 @@ function getYoutubeEmbedUrl(url: string): string | null {
   return match ? `https://www.youtube.com/embed/${match[1]}` : null
 }
 
-const linkButton =
-  'inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-900/10 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:border-neutral-900/25'
+const linkButton = 'btn btn-secondary w-full px-6 py-3'
 
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>()
@@ -82,9 +81,9 @@ export default function ProjectDetails() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackEvent('demo_click', project.slug)}
-                  className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+                  className="btn btn-primary px-6 py-3"
                 >
-                  Open live demo <FaArrowUpRightFromSquare size={11} />
+                  Open live demo <FaArrowUpRightFromSquare size={11} className="btn-arrow btn-arrow-up-right" />
                 </a>
               )}
               {project.repo_url && (
@@ -93,7 +92,7 @@ export default function ProjectDetails() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackEvent('github_click', project.slug)}
-                  className="inline-flex items-center gap-2 rounded-full border border-neutral-900/10 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:border-neutral-900/25"
+                  className="btn btn-secondary px-6 py-3"
                 >
                   <FaGithub size={14} /> Source code
                 </a>
@@ -104,9 +103,9 @@ export default function ProjectDetails() {
           {project.thumbnail && (
             <motion.div
               ref={heroRef}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }}
+              initial={{ opacity: 0, y: 24, clipPath: 'inset(10% 6% 0% 6% round 16px)' }}
+              animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 16px)' }}
+              transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT }}
               className="surface mt-12 overflow-hidden rounded-2xl p-1.5"
             >
               <button type="button" onClick={() => setLightbox(0)} className="group relative block w-full overflow-hidden rounded-xl bg-neutral-100" aria-label="Enlarge screenshot">
