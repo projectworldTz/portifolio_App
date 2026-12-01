@@ -60,7 +60,7 @@ export default function CvPage() {
         </div>
       </div>
 
-      <main className="cv-sheet mx-auto my-8 max-w-[210mm] bg-white px-[14mm] py-[13mm] text-[9.5pt] leading-[1.45] shadow-xl print:m-0 print:max-w-none print:p-0 print:shadow-none">
+      <main className="cv-sheet mx-auto my-8 max-w-[210mm] bg-white px-[14mm] py-[13mm] text-[9pt] leading-[1.42] shadow-xl print:m-0 print:max-w-none print:p-0 print:shadow-none">
         <header className="border-b-2 border-neutral-900 pb-4">
           <h1 className="text-[24pt] font-bold leading-tight tracking-[-0.03em] text-neutral-950">{PROFILE.name}</h1>
           <p className="mt-1 text-[11pt] font-medium text-indigo-700">{PROFILE.title}</p>
@@ -73,29 +73,39 @@ export default function CvPage() {
           </ul>
         </header>
 
-        <section className="cv-block mt-4">
+        <section className="cv-block mt-3.5">
           <CvHeading>Professional Profile</CvHeading>
-          <div className="space-y-2 text-neutral-800">
+          <div className="space-y-1.5 text-neutral-800">
             {PROFESSIONAL_PROFILE.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
         </section>
 
-        <section className="mt-4">
-          <CvHeading>Work Experience</CvHeading>
-          <div className="space-y-3">
+        <section className="cv-block mt-3">
+          <CvHeading>Core Competencies</CvHeading>
+          <p className="text-neutral-800">{COMPETENCIES.map((item) => item.title).join(' · ')}</p>
+        </section>
+
+        {/* Work experience: the same deep-navy "CV band" as the website. Colours are forced in print (.cv-navy). */}
+        <section className="cv-navy cv-experience mt-4 rounded-[3mm] px-[5.5mm] py-[4mm] text-slate-200">
+          <h2 className="cv-heading mb-2 flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-indigo-300">
+            Work Experience
+            <span aria-hidden className="h-px flex-1 bg-white/15" />
+          </h2>
+          <div className="divide-y divide-white/10">
             {EXPERIENCE.map((job) => (
-              <article key={job.id} className="cv-block">
+              <article key={job.id} className="cv-block py-[2.4mm] first:pt-[1mm] last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="text-[10.5pt] font-semibold text-neutral-950">{job.role}</h3>
-                  <p className="text-[9pt] font-medium text-neutral-600">{job.period}</p>
+                  <h3 className="text-[10.5pt] font-semibold text-white">{job.role}</h3>
+                  <p className="font-mono text-[8pt] font-medium uppercase tracking-[0.06em] text-sky-300">{job.period}</p>
                 </div>
-                <p className="text-[9.5pt] font-medium text-neutral-700">
+                <p className="text-[9.5pt] font-medium text-indigo-200">
                   {job.organization}
-                  {job.location && <span className="font-normal text-neutral-500"> · {job.location}</span>}
+                  {job.location && <span className="font-normal text-slate-400"> · {job.location}</span>}
                 </p>
-                <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-neutral-800 marker:text-neutral-400">
+                <p className="mt-1 text-slate-300">{job.summary}</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-200 marker:text-indigo-300">
                   {job.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -105,7 +115,7 @@ export default function CvPage() {
           </div>
         </section>
 
-        <section className="cv-block mt-4">
+        <section className="cv-block mt-3.5">
           <CvHeading>Education</CvHeading>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h3 className="text-[10.5pt] font-semibold text-neutral-950">{EDUCATION.degree}</h3>
@@ -117,11 +127,11 @@ export default function CvPage() {
           </p>
         </section>
 
-        <section className="cv-block mt-4">
+        <section className="cv-block mt-3.5">
           <CvHeading>Technical Skills</CvHeading>
           <dl className="grid gap-1.5">
             {SKILL_GROUPS.map((group) => (
-              <div key={group.title} className="grid grid-cols-[42mm_1fr] gap-3">
+              <div key={group.title} className="grid grid-cols-[50mm_1fr] gap-3">
                 <dt className="font-semibold text-neutral-950">{group.title}</dt>
                 <dd className="text-neutral-800">{group.skills.join(' · ')}</dd>
               </div>
@@ -129,7 +139,7 @@ export default function CvPage() {
           </dl>
         </section>
 
-        <section className="mt-4">
+        <section className="mt-3.5">
           <CvHeading>Selected Software Projects — ProjectWorldTZ</CvHeading>
           <div className="space-y-2.5">
             {CV_PROJECTS.map((project) => (
@@ -142,11 +152,6 @@ export default function CvPage() {
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="cv-block mt-4">
-          <CvHeading>Professional Competencies</CvHeading>
-          <p className="text-neutral-800">{COMPETENCIES.map((item) => item.title).join(' · ')}</p>
         </section>
 
         <footer className="mt-6 border-t border-neutral-200 pt-2 text-[8pt] text-neutral-500">
