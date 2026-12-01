@@ -16,12 +16,14 @@ import {
   FaXmark,
   FaArrowRightFromBracket,
   FaHouse,
+  FaChartLine,
 } from 'react-icons/fa6'
 import { useAuth } from '@/contexts/AuthContext'
 import NotificationBell from '@/components/admin/NotificationBell'
 
 const NAV_LINKS = [
   { to: '/admin', label: 'Dashboard', icon: FaGauge, end: true },
+  { to: '/admin/analytics', label: 'Analytics', icon: FaChartLine },
   { to: '/admin/projects', label: 'Projects', icon: FaDiagramProject },
   { to: '/admin/products', label: 'Products', icon: FaBoxOpen },
   { to: '/admin/categories', label: 'Categories', icon: FaFolder },

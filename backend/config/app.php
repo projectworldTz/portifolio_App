@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Timezone used to bucket analytics into days/weeks/months on the dashboard.
+    'analytics_timezone' => env('ANALYTICS_TIMEZONE', 'Africa/Dar_es_Salaam'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

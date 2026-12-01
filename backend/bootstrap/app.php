@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+
+        // Anonymous analytics beacons carry no session state and are sent with
+        // fetch keepalive (no XSRF header available), so they skip CSRF checks.
+        $middleware->validateCsrfTokens(except: ['api/analytics/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (PostTooLargeException $exception, Request $request) {

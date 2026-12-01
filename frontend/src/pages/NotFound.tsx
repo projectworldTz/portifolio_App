@@ -8,15 +8,12 @@ export default function NotFound() {
       <Seo title="Page Not Found" description="The page you're looking for doesn't exist." />
       <section className="flex min-h-[60vh] items-center py-24">
         <Container className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">404</p>
-          <h1 className="mt-2 text-3xl font-bold text-neutral-900 dark:text-white sm:text-4xl">Page not found</h1>
-          <p className="mx-auto mt-4 max-w-md text-neutral-500 dark:text-neutral-400">
-            The page you're looking for doesn't exist or may have been moved.
-          </p>
-          <div className="mt-8">
-            <Button to="/" variant="primary">
-              Go Home
-            </Button>
+          <p className="font-mono text-sm uppercase tracking-[0.18em] text-indigo-600">404</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-neutral-950 sm:text-5xl">Page not found</h1>
+          <p className="mx-auto mt-4 max-w-md text-neutral-500">The page you're looking for doesn't exist or may have been moved.</p>
+          <div className="mt-8 flex justify-center gap-3">
+            <Button to="/">Go home</Button>
+            <Button to="/projects" variant="secondary">View projects</Button>
           </div>
         </Container>
       </section>

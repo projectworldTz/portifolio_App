@@ -13,6 +13,7 @@ const ProductDetails = lazy(() => import('@/pages/ProductDetails'))
 const Services = lazy(() => import('@/pages/Services'))
 const Contact = lazy(() => import('@/pages/Contact'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
+const CvPage = lazy(() => import('@/pages/CvPage'))
 
 const AdminLogin = lazy(() => import('@/pages/admin/Login'))
 const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
@@ -28,6 +29,7 @@ const BlogsAdmin = lazy(() => import('@/pages/admin/BlogsAdmin'))
 const SocialLinksAdmin = lazy(() => import('@/pages/admin/SocialLinksAdmin'))
 const MessagesAdmin = lazy(() => import('@/pages/admin/MessagesAdmin'))
 const SettingsAdmin = lazy(() => import('@/pages/admin/SettingsAdmin'))
+const AnalyticsAdmin = lazy(() => import('@/pages/admin/AnalyticsAdmin'))
 
 function PageFallback() {
   return <div className="flex min-h-[50vh] items-center justify-center text-neutral-400">Loading…</div>
@@ -49,11 +51,14 @@ export default function AppRoutes() {
           <Route path="*" element={<NotFound />} />
         </Route>
 
+        <Route path="/cv" element={<CvPage />} />
+
         <Route path="/admin/login" element={<AdminLogin />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
+            <Route path="analytics" element={<AnalyticsAdmin />} />
             <Route path="projects" element={<ProjectsAdmin />} />
             <Route path="projects/new" element={<ProjectForm />} />
             <Route path="projects/:slug/edit" element={<ProjectForm />} />

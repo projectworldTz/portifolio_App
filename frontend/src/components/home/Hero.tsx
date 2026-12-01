@@ -1,63 +1,129 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FaArrowRight, FaDownload } from 'react-icons/fa6'
+import { FaArrowRight, FaGithub, FaLocationDot, FaGraduationCap, FaWhatsapp, FaEnvelope } from 'react-icons/fa6'
 import Container from '@/components/common/Container'
-import Button from '@/components/ui/Button'
-import ContactButton from '@/components/common/ContactButton'
+import CvDownloadButton from '@/components/cv/CvDownloadButton'
 import { useSiteData } from '@/contexts/SiteDataContext'
-import { getSocialIcon } from '@/utils/socialIcons'
+import { PROFILE, EDUCATION } from '@/content/profile'
+import { trackEvent } from '@/services/analytics'
+import { getWhatsAppUrl } from '@/utils/whatsapp'
+
+const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Hero() {
-  const { settings, socialLinks, isLoading } = useSiteData()
-  const name = settings?.site_name ?? 'Full-stack developer'
-  const role = settings?.site_title ?? 'Full-stack software engineer'
+  const { settings, socialLinks } = useSiteData()
+  const whatsappUrl = getWhatsAppUrl(socialLinks, settings)
 
   return (
-    <section className="relative isolate overflow-hidden bg-white py-16 sm:py-24 lg:py-28">
-      <div aria-hidden className="outline-word absolute -left-6 top-8 -z-10 hidden text-[12rem] font-black leading-none tracking-[-0.09em] lg:block xl:text-[15rem]">ENGINEER</div>
-      <div aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)] opacity-70" />
-      <div aria-hidden className="premium-drift absolute left-[35%] top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-indigo-100/70 blur-3xl" />
-      <div aria-hidden className="premium-float absolute -right-24 top-24 -z-10 h-64 w-64 rounded-full bg-fuchsia-100/70 blur-3xl" />
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.2fr_.8fr]">
-        <div className="absolute -left-14 top-1/2 hidden -translate-y-1/2 -rotate-90 items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-400 xl:flex"><span>Portfolio</span><span className="h-px w-10 bg-neutral-300" /><span>2026</span></div>
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-          <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-medium text-emerald-800">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]" /> Open to opportunities
+    <section id="home" aria-labelledby="hero-title" className="relative isolate scroll-mt-24 overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-16">
+      <div aria-hidden className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]" />
+
+      <Container className="grid items-center gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-16">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-600/15 bg-emerald-50 px-3 py-1 font-medium text-emerald-800">
+              <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-500" /> Open to roles & projects
             </span>
-            <span className="font-medium text-neutral-500">{isLoading ? 'Software engineer' : role}</span>
+            <span className="inline-flex items-center gap-1.5"><FaLocationDot size={12} className="text-neutral-400" /> {PROFILE.location}</span>
           </div>
-          <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[.98] tracking-[-0.055em] text-neutral-950 sm:text-7xl lg:text-[5.25rem]">
-            I turn complex ideas into <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">clear digital products.</span>
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-neutral-600">
-            {settings?.site_description ?? `${name} is a full-stack developer building fast, reliable web applications from interface to infrastructure.`}
+
+          <p className="mt-8 text-lg font-medium text-neutral-950 sm:text-xl">{PROFILE.name}</p>
+          <p className="mt-1 text-sm text-neutral-500 sm:text-base">
+            {PROFILE.titleParts.map((part, i) => (
+              <span key={part}>
+                {i > 0 && <span aria-hidden className="mx-2 text-neutral-300">/</span>}
+                {part}
+              </span>
+            ))}
           </p>
+
+          <h1 id="hero-title" className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.055em] text-neutral-950 sm:text-6xl lg:text-[4.4rem]">
+            Building practical software that solves <span className="text-indigo-600">real business problems.</span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-neutral-600">{PROFILE.intro}</p>
+
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button to="/projects">View selected work <FaArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" /></Button>
-            {settings?.resume_url ? (
-              <a href={settings.resume_url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 shadow-sm transition-all hover:border-neutral-400 hover:shadow-md">Download resume <FaDownload size={13} /></a>
-            ) : <ContactButton variant="secondary">Contact me</ContactButton>}
+            <CvDownloadButton source="hero" />
+            <Link
+              to="/#projects"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-neutral-900/10 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 shadow-[0_1px_2px_rgba(15,23,42,.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-neutral-900/25"
+            >
+              View projects <FaArrowRight size={11} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              to="/#contact"
+              onClick={() => trackEvent('contact_click', 'hero')}
+              className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-900/5 hover:text-neutral-950"
+            >
+              Contact me
+            </Link>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-neutral-200 pt-6">
-            <p className="text-sm"><span className="font-semibold text-neutral-950">{name}</span><span className="ml-2 text-neutral-500">React · TypeScript · Laravel</span></p>
-            {socialLinks.length > 0 && <div className="flex items-center gap-4">{socialLinks.slice(0, 4).map((link) => { const Icon = getSocialIcon(link.platform); return <a key={link.id} href={link.url} target="_blank" rel="noreferrer" aria-label={link.platform} className="text-neutral-400 transition-colors hover:text-indigo-600"><Icon size={17} /></a> })}</div>}
-          </div>
+
+          <ul aria-label="Core capabilities" className="mt-10 flex flex-wrap gap-2 border-t border-neutral-900/[0.08] pt-6">
+            {PROFILE.capabilities.map((capability) => (
+              <li key={capability} className="rounded-md border border-neutral-900/[0.08] bg-white/70 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-neutral-600">
+                {capability}
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: 18, rotate: 1 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm lg:ml-auto">
-          <div aria-hidden className="orbit-ring absolute -inset-12 -z-10 rounded-full border border-dashed border-indigo-300/70"><span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-500 shadow-[0_0_24px_rgba(217,70,239,.8)]" /></div>
-          <div className="premium-float absolute -inset-4 -z-10 rotate-3 rounded-[2.25rem] bg-gradient-to-br from-indigo-600 to-violet-600" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white bg-neutral-100 shadow-2xl shadow-indigo-950/20">
-            {settings?.photo ? <img src={settings.photo} alt={name} width="384" height="480" fetchPriority="high" decoding="async" className="h-full w-full object-cover" /> : <div className="flex h-full items-end bg-neutral-950 p-8"><p className="max-w-xs text-3xl font-semibold leading-tight text-white">Design.<br />Engineering.<br /><span className="text-indigo-300">Real outcomes.</span></p></div>}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/30 bg-white/90 p-4 shadow-lg backdrop-blur-md">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Currently focused on</p>
-              <p className="mt-1 text-sm font-semibold text-neutral-950">Scalable full-stack web experiences</p>
+        <motion.aside
+          aria-label="Profile summary"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease }}
+          className="mx-auto w-full max-w-sm lg:max-w-none"
+        >
+          <div className="surface overflow-hidden rounded-[1.75rem] p-2">
+            <div className="relative aspect-[4/4.4] overflow-hidden rounded-[1.35rem] bg-neutral-100">
+              {settings?.photo ? (
+                <img
+                  src={settings.photo}
+                  alt={`Portrait of ${PROFILE.name}`}
+                  width="420"
+                  height="462"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-neutral-100 to-neutral-200/70">
+                  <span className="flex h-28 w-28 items-center justify-center rounded-full bg-neutral-950 text-4xl font-semibold tracking-[-0.04em] text-white">
+                    {PROFILE.initials}
+                  </span>
+                  <span className="mt-4 text-sm font-medium text-neutral-500">{PROFILE.name}</span>
+                </div>
+              )}
             </div>
+            <dl className="grid grid-cols-1 divide-y divide-neutral-900/[0.06] px-3 pb-2 pt-3 text-sm">
+              <div className="flex items-start gap-3 py-2.5">
+                <dt className="sr-only">Education</dt>
+                <FaGraduationCap size={15} className="mt-0.5 shrink-0 text-neutral-400" />
+                <dd className="text-neutral-700">
+                  BSc Business Information Technology
+                  <span className="block text-neutral-500">{EDUCATION.institution} · {EDUCATION.year}</span>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3 py-2.5">
+                <dt className="sr-only">Contact</dt>
+                <dd className="flex gap-1.5">
+                  <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_click', 'hero')} aria-label="WhatsApp" className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-900/10 text-neutral-600 transition-colors hover:border-neutral-900/25 hover:text-neutral-950">
+                    <FaWhatsapp size={15} />
+                  </a>
+                  <a href={`mailto:${PROFILE.email}`} onClick={() => trackEvent('email_click', 'hero')} aria-label="Email" className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-900/10 text-neutral-600 transition-colors hover:border-neutral-900/25 hover:text-neutral-950">
+                    <FaEnvelope size={14} />
+                  </a>
+                  <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('github_click', 'hero')} aria-label="GitHub" className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-900/10 text-neutral-600 transition-colors hover:border-neutral-900/25 hover:text-neutral-950">
+                    <FaGithub size={15} />
+                  </a>
+                </dd>
+                <dd className="font-mono text-[0.7rem] text-neutral-400">{PROFILE.portfolioDisplay}</dd>
+              </div>
+            </dl>
           </div>
-          <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, type: 'spring', stiffness: 160 }} className="absolute -left-8 top-8 hidden rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-xl shadow-neutral-950/10 backdrop-blur-md sm:block">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">Approach</p><p className="mt-1 text-sm font-semibold text-neutral-950">Product × Engineering</p>
-          </motion.div>
-        </motion.div>
+        </motion.aside>
       </Container>
     </section>
   )

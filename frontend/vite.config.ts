@@ -14,4 +14,16 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Long-lived vendor chunks: app deploys don't invalidate cached libraries.
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
+          motion: ['framer-motion'],
+          http: ['axios'],
+        },
+      },
+    },
+  },
 })

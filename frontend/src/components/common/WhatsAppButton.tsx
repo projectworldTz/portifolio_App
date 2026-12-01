@@ -2,12 +2,11 @@ import { motion } from 'framer-motion'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { useSiteData } from '@/contexts/SiteDataContext'
 import { getWhatsAppUrl } from '@/utils/whatsapp'
+import { trackEvent } from '@/services/analytics'
 
 export default function WhatsAppButton() {
   const { settings, socialLinks } = useSiteData()
   const url = getWhatsAppUrl(socialLinks, settings)
-
-  if (!url) return null
 
   return (
     <motion.a
@@ -16,6 +15,7 @@ export default function WhatsAppButton() {
       rel="noreferrer"
       aria-label="Chat with me on WhatsApp"
       title="Chat on WhatsApp"
+      onClick={() => trackEvent('whatsapp_click', 'floating-button')}
       initial={{ opacity: 0, scale: 0.75 }}
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ y: -4, scale: 1.04 }}
