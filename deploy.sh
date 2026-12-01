@@ -98,7 +98,28 @@ export RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-2}"
 export GOMAXPROCS="${GOMAXPROCS:-2}"
 export UV_THREADPOOL_SIZE="${UV_THREADPOOL_SIZE:-2}"
 
-VITE_API_URL="${VITE_API_URL:-/api}" VITE_APP_URL="${VITE_APP_URL:-}" "${NPM_BIN}" run build
+build_frontend() {
+    VITE_API_URL="${VITE_API_URL:-/api}" VITE_APP_URL="${VITE_APP_URL:-}" "${NPM_BIN}" run build
+}
+
+if ! build_frontend; then
+    printf '\n\033[1;33mBuild failed; retrying with single-threaded native tools.\033[0m\n'
+    sleep 5
+    if ! RAYON_NUM_THREADS=1 GOMAXPROCS=1 UV_THREADPOOL_SIZE=1 build_frontend; then
+        # Last resort: the repository ships a production build (frontend/dist-build.zip,
+        # built with VITE_API_URL=/api). Use it rather than abort the deployment.
+        [[ -f "${FRONTEND_DIR}/dist-build.zip" ]] || fail "The frontend build failed and no dist-build.zip is available."
+        printf '\n\033[1;33mBuild still failing on this server; publishing the prebuilt frontend/dist-build.zip instead.\033[0m\n'
+        rm -rf "${FRONTEND_DIR}/dist"
+        mkdir -p "${FRONTEND_DIR}/dist"
+        if command -v unzip >/dev/null 2>&1; then
+            unzip -q -o "${FRONTEND_DIR}/dist-build.zip" -d "${FRONTEND_DIR}/dist"
+        else
+            "${PHP_BIN}" -r '$z = new ZipArchive(); if ($z->open($argv[1]) !== true) exit(1); $z->extractTo($argv[2]); $z->close();' \
+                "${FRONTEND_DIR}/dist-build.zip" "${FRONTEND_DIR}/dist" || fail "Could not extract dist-build.zip."
+        fi
+    fi
+fi
 
 [[ -f "${FRONTEND_DIR}/dist/index.html" ]] || fail "The frontend build did not create frontend/dist/index.html."
 
