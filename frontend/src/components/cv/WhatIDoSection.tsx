@@ -46,7 +46,7 @@ export default function WhatIDoSection() {
   ]
 
   return (
-    <section id="what-i-do" aria-labelledby="what-i-do-title" className="scroll-mt-20 pb-20 sm:pb-28">
+    <section id="what-i-do" aria-labelledby="what-i-do-title" className="scroll-mt-24 pb-20 sm:pb-28">
       <Container>
         <Reveal className="max-w-2xl">
           <h2 id="what-i-do-title" className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">What I do</h2>

@@ -22,7 +22,7 @@ export default function Section({ id, index, eyebrow, title, intro, children, to
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-20 border-t border-neutral-900/[0.07] py-20 sm:py-28 ${tone === 'muted' ? 'bg-white/60' : ''}`}
+      className={`scroll-mt-24 border-t border-neutral-900/[0.07] py-20 sm:py-28 ${tone === 'muted' ? 'bg-white/60' : ''}`}
     >
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

@@ -55,7 +55,7 @@ export default function Hero() {
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60])
 
   return (
-    <section ref={sectionRef} id="home" aria-labelledby="hero-title" className="relative isolate scroll-mt-20 overflow-hidden pb-16 pt-8 sm:pb-28 sm:pt-16">
+    <section ref={sectionRef} id="home" aria-labelledby="hero-title" className="relative isolate scroll-mt-24 overflow-hidden pb-16 pt-8 sm:pb-28 sm:pt-16">
       <div aria-hidden className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]" />
 
       <Container className="grid items-center gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-16">

@@ -22,8 +22,7 @@ export default function ImageLightbox({ images, index, onChange }: ImageLightbox
   useEffect(() => {
     if (!open) return
     const previousFocus = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    document.documentElement.classList.add('scroll-locked')
     closeRef.current?.focus()
 
     const onKey = (e: KeyboardEvent) => {
@@ -34,7 +33,7 @@ export default function ImageLightbox({ images, index, onChange }: ImageLightbox
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previousOverflow
+      document.documentElement.classList.remove('scroll-locked')
       previousFocus?.focus()
     }
   }, [open, index, images.length, onChange])

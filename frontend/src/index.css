@@ -30,6 +30,10 @@
   --soft: #f7f7f8;
 }
 
+/*
+ * Horizontal overflow is clipped on <html> only. Setting overflow on <body> too
+ * would turn <body> into a scroll container and break the sticky header.
+ */
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -38,7 +42,6 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   background: var(--paper);
@@ -227,8 +230,19 @@ body {
   transform: scale(1.02);
 }
 
-html {
-  scroll-padding-top: 5.5rem;
+/*
+ * Anchor offset below the sticky header (≈68px tall) comes from `scroll-mt-24`
+ * (6rem) on each section. Don't also set scroll-padding-top on <html>: the two add up.
+ */
+
+/* Contains wide decorative elements without creating a scroll container (keeps sticky working). */
+.site-canvas {
+  overflow-x: clip;
+}
+
+/* Scroll lock used by the mobile menu and lightbox — on <html>, never <body>. */
+html.scroll-locked {
+  overflow: hidden;
 }
 
 ::selection {

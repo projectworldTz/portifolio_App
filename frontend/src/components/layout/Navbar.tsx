@@ -58,12 +58,11 @@ export default function Navbar() {
   // Lock background scroll and allow Escape to close the mobile menu.
   useEffect(() => {
     if (!isOpen) return
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    document.documentElement.classList.add('scroll-locked')
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false)
     window.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = previous
+      document.documentElement.classList.remove('scroll-locked')
       window.removeEventListener('keydown', onKey)
     }
   }, [isOpen])
@@ -81,6 +80,10 @@ export default function Navbar() {
 
   return (
     <header className="safe-top sticky top-0 z-50 px-3 pt-3 sm:px-5">
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[#f7f7f5] via-[#f7f7f5]/80 to-transparent transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+      />
       <nav
         aria-label="Main"
         className={`safe-left safe-right glass relative mx-auto flex max-w-6xl items-center justify-between gap-3 overflow-hidden rounded-full border py-1.5 pl-2 pr-1.5 transition-shadow duration-500 ${
