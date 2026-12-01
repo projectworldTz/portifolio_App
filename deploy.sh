@@ -87,6 +87,17 @@ cd "${FRONTEND_DIR}"
 # Shared-hosting environments commonly export NODE_ENV=production, which
 # makes npm omit TypeScript and Vite. They are required to build the SPA.
 "${NPM_BIN}" ci --include=dev --no-audit --no-fund
+
+# Shared hosting caps how many threads an account may start. Native build tools
+# otherwise size their worker pools to the host's CPU count (often 32+) and
+# crash with "Resource temporarily unavailable". Keep the pools small:
+#   RAYON_NUM_THREADS  -> Tailwind's Rust scanner (@tailwindcss/oxide)
+#   GOMAXPROCS         -> esbuild (used by Vite)
+#   UV_THREADPOOL_SIZE -> Node's libuv pool
+export RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-2}"
+export GOMAXPROCS="${GOMAXPROCS:-2}"
+export UV_THREADPOOL_SIZE="${UV_THREADPOOL_SIZE:-2}"
+
 VITE_API_URL="${VITE_API_URL:-/api}" VITE_APP_URL="${VITE_APP_URL:-}" "${NPM_BIN}" run build
 
 [[ -f "${FRONTEND_DIR}/dist/index.html" ]] || fail "The frontend build did not create frontend/dist/index.html."
