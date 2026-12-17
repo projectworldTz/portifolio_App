@@ -1,0 +1,27 @@
+{
+  "/": {
+    "title": "ProjectWorldTZ | Software Development & Business Systems in Tanzania",
+    "rawTitle": true,
+    "description": "ProjectWorldTZ provides custom software development, business management systems, school management software, POS solutions and technical training in Dar es Salaam, Tanzania."
+  },
+  "/about": {
+    "title": "About Kelvin Leonard Mikida, Software Developer",
+    "description": "Kelvin Leonard Mikida, founder of ProjectWorldTZ: software developer and systems analyst in Dar es Salaam, Tanzania. Experience, education and skills."
+  },
+  "/projects": {
+    "title": "Business Software Projects in Tanzania",
+    "description": "Business software built by ProjectWorldTZ in Tanzania: school management, retail POS, photography business management, hotel and logistics systems."
+  },
+  "/products": {
+    "title": "Ready-to-Use Business Software Products",
+    "description": "Ready-to-use business software products from ProjectWorldTZ in Tanzania, including school, retail and business management systems."
+  },
+  "/services": {
+    "title": "Software Development & Business Systems Services in Tanzania",
+    "description": "ProjectWorldTZ offers custom software development, business management systems, web applications, systems analysis, database design, process automation, consultation and technical training in Tanzania."
+  },
+  "/contact": {
+    "title": "Contact",
+    "description": "Contact ProjectWorldTZ in Dar es Salaam, Tanzania by email, WhatsApp or the contact form about software projects, business systems or technical training."
+  }
+}

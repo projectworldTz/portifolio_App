@@ -9,6 +9,9 @@ import { AuthProvider } from '@/contexts/AuthContext'
 import { SiteDataProvider } from '@/contexts/SiteDataContext'
 import { ToastProvider } from '@/contexts/ToastContext'
 
+// Build-time head tags (scripts/prerender-seo.mjs) are removed so react-helmet-async owns the head.
+document.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
+
 document.documentElement.classList.remove('dark')
 localStorage.removeItem('theme')
 

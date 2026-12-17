@@ -20,18 +20,18 @@ class SitemapController extends Controller
 
         $urls = [
             ['loc' => '/', 'priority' => '1.0', 'lastmod' => null],
-            ['loc' => '/services', 'priority' => '0.9', 'lastmod' => null],
-            ['loc' => '/projects', 'priority' => '0.8', 'lastmod' => null],
-            ['loc' => '/products', 'priority' => '0.8', 'lastmod' => null],
-            ['loc' => '/about', 'priority' => '0.7', 'lastmod' => null],
-            ['loc' => '/contact', 'priority' => '0.7', 'lastmod' => null],
+            ['loc' => '/services/', 'priority' => '0.9', 'lastmod' => null],
+            ['loc' => '/projects/', 'priority' => '0.8', 'lastmod' => null],
+            ['loc' => '/products/', 'priority' => '0.8', 'lastmod' => null],
+            ['loc' => '/about/', 'priority' => '0.7', 'lastmod' => null],
+            ['loc' => '/contact/', 'priority' => '0.7', 'lastmod' => null],
         ];
 
         Project::query()
             ->where('status', PublishStatus::Published->value)
             ->get(['slug', 'updated_at'])
             ->each(fn (Project $project) => $urls[] = [
-                'loc' => '/projects/'.$project->slug,
+                'loc' => '/projects/'.$project->slug.'/',
                 'priority' => '0.7',
                 'lastmod' => $project->updated_at,
             ]);
@@ -40,7 +40,7 @@ class SitemapController extends Controller
             ->where('status', PublishStatus::Published->value)
             ->get(['slug', 'updated_at'])
             ->each(fn (Product $product) => $urls[] = [
-                'loc' => '/products/'.$product->slug,
+                'loc' => '/products/'.$product->slug.'/',
                 'priority' => '0.7',
                 'lastmod' => $product->updated_at,
             ]);

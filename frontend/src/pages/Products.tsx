@@ -1,3 +1,4 @@
+import seoRoutes from '@/content/seo-routes.json'
 import { useMemo, useState } from 'react'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 import Seo from '@/components/common/Seo'
@@ -32,7 +33,7 @@ export default function Products() {
 
   return (
     <>
-      <Seo title="Ready-to-Use Business Software Products" description="Ready-to-use business software products from ProjectWorldTZ in Tanzania, including school, retail and business management systems." />
+      <Seo title={seoRoutes['/products'].title} description={seoRoutes['/products'].description} />
 
       <section className="py-16">
         <Container>

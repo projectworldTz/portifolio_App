@@ -1,3 +1,4 @@
+import seoRoutes from '@/content/seo-routes.json'
 import { useMemo, useState } from 'react'
 import Seo from '@/components/common/Seo'
 import Container from '@/components/common/Container'
@@ -19,7 +20,7 @@ export default function Projects() {
 
   return (
     <>
-      <Seo title="Business Software Projects in Tanzania" description="Business software built by ProjectWorldTZ in Tanzania: school management, retail POS, photography business management, hotel and logistics systems." />
+      <Seo title={seoRoutes['/projects'].title} description={seoRoutes['/projects'].description} />
       <PageHeader
         eyebrow="Software portfolio"
         title="Projects and software products."
