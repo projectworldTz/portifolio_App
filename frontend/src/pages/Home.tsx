@@ -33,9 +33,9 @@ export default function Home() {
   return (
     <>
       <Seo
-        title={`${PROFILE.name} — Software Developer & Systems Analyst`}
+        title="ProjectWorldTZ | Software Development & Business Systems in Tanzania"
         rawTitle
-        description={`${PROFILE.name} is a Software Developer, Systems Analyst and Business Technology Professional in Dar es Salaam, Tanzania, building business management systems, web applications and process automation.`}
+        description="ProjectWorldTZ provides custom software development, business management systems, school management software, POS solutions and technical training in Dar es Salaam, Tanzania."
         jsonLd={PERSON_SCHEMA}
       />
       {/* The page reads as a story: who → what → background → capabilities → experience → work → services → contact */}

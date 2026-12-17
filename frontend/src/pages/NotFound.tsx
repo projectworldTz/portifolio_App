@@ -5,7 +5,7 @@ import Button from '@/components/ui/Button'
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page Not Found" description="The page you're looking for doesn't exist." />
+      <Seo title="Page Not Found" description="The page you're looking for doesn't exist." noindex />
       <section className="flex min-h-[60vh] items-center py-24">
         <Container className="text-center">
           <p className="font-mono text-sm uppercase tracking-[0.18em] text-indigo-600">404</p>

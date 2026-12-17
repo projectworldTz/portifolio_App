@@ -9,6 +9,7 @@ import Skeleton from '@/components/ui/Skeleton'
 import NotFound from '@/pages/NotFound'
 import { useFetch } from '@/hooks/useFetch'
 import { getProductBySlug } from '@/services/products'
+import { breadcrumbSchema } from '@/utils/seo'
 
 export default function ProductDetails() {
   const { slug } = useParams<{ slug: string }>()
@@ -33,7 +34,16 @@ export default function ProductDetails() {
 
   return (
     <>
-      <Seo title={product.name} description={product.short_description} image={product.thumbnail} />
+      <Seo
+        title={product.name}
+        description={product.short_description}
+        image={product.thumbnail}
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Products', path: '/products' },
+          { name: product.name, path: `/products/${product.slug}` },
+        ])}
+      />
 
       <section className="py-12">
         <Container>

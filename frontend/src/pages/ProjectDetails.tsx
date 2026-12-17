@@ -17,6 +17,7 @@ import { trackEvent } from '@/services/analytics'
 import { PROJECT_CASES } from '@/content/profile'
 import { EASE_OUT } from '@/design/motion'
 import { renderInline, stripInline } from '@/utils/richText'
+import { breadcrumbSchema } from '@/utils/seo'
 
 function getYoutubeEmbedUrl(url: string): string | null {
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([\w-]+)/)
@@ -59,7 +60,17 @@ export default function ProjectDetails() {
 
   return (
     <>
-      <Seo title={`${name} — case study`} description={stripInline(project.short_description)} image={project.thumbnail} type="article" />
+      <Seo
+        title={`${name} — case study`}
+        description={stripInline(project.short_description)}
+        image={project.thumbnail}
+        type="article"
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+          { name, path: `/projects/${project.slug}` },
+        ])}
+      />
 
       <article className="pb-24 pt-10 sm:pt-14">
         <Container>

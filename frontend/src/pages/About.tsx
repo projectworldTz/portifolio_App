@@ -10,9 +10,9 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About & CV"
+        title={`About ${PROFILE.name}, Software Developer`}
         type="profile"
-        description={`Professional profile, work experience, education and skills of ${PROFILE.name}, Software Developer and Systems Analyst in Dar es Salaam.`}
+        description={`${PROFILE.name}, founder of ProjectWorldTZ: software developer and systems analyst in Dar es Salaam, Tanzania. Experience, education and skills.`}
       />
       <PageHeader eyebrow="About" title={PROFILE.name} description={SUMMARY[0]}>
         <p className="mt-3 text-sm font-medium text-neutral-500">{PROFILE.title}</p>
