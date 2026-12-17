@@ -5,14 +5,15 @@ import ExperienceSection from '@/components/cv/ExperienceSection'
 import SkillsSection from '@/components/cv/SkillsSection'
 import CvDownloadButton from '@/components/cv/CvDownloadButton'
 import { PROFILE, SUMMARY } from '@/content/profile'
+import seoRoutes from '@/content/seo-routes.json'
 
 export default function About() {
   return (
     <>
       <Seo
-        title={`About ${PROFILE.name}, Software Developer`}
+        title={seoRoutes['/about'].title}
         type="profile"
-        description={`${PROFILE.name}, founder of ProjectWorldTZ: software developer and systems analyst in Dar es Salaam, Tanzania. Experience, education and skills.`}
+        description={seoRoutes['/about'].description}
       />
       <PageHeader eyebrow="About" title={PROFILE.name} description={SUMMARY[0]}>
         <p className="mt-3 text-sm font-medium text-neutral-500">{PROFILE.title}</p>

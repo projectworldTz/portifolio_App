@@ -34,7 +34,7 @@ export default function Seo({ title, description, image, rawTitle = false, type 
   const fullTitle = rawTitle ? title : `${title} | ${SITE_NAME}`
   const metaDescription = description ?? settings?.meta_description ?? DEFAULT_DESCRIPTION
   const ogImage = absoluteUrl(image ?? settings?.photo ?? settings?.logo ?? DEFAULT_IMAGE)
-  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`
+  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname.replace(/\/$/, '') + '/'}`
   const jsonLdBlocks = jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd]
 
   return (

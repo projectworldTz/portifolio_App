@@ -1,3 +1,4 @@
+import seoRoutes from '@/content/seo-routes.json'
 import { motion } from 'framer-motion'
 import { FaCheck } from 'react-icons/fa6'
 import Seo from '@/components/common/Seo'
@@ -19,8 +20,8 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Software Development & Business Systems Services in Tanzania"
-        description="ProjectWorldTZ offers custom software development, business management systems, web applications, systems analysis, database design, process automation, consultation and technical training in Tanzania."
+        title={seoRoutes['/services'].title}
+        description={seoRoutes['/services'].description}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'ItemList',

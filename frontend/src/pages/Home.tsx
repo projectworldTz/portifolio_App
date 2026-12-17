@@ -10,6 +10,7 @@ import ContactSection from '@/components/cv/ContactSection'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import { useSectionViewTracking } from '@/hooks/useSiteTracking'
 import { PROFILE } from '@/content/profile'
+import seoRoutes from '@/content/seo-routes.json'
 
 const TRACKED_SECTIONS = ['what-i-do', 'about', 'education', 'skills', 'experience', 'projects', 'services', 'contact']
 
@@ -33,9 +34,9 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="ProjectWorldTZ | Software Development & Business Systems in Tanzania"
+        title={seoRoutes['/'].title}
         rawTitle
-        description="ProjectWorldTZ provides custom software development, business management systems, school management software, POS solutions and technical training in Dar es Salaam, Tanzania."
+        description={seoRoutes['/'].description}
         jsonLd={PERSON_SCHEMA}
       />
       {/* The page reads as a story: who → what → background → capabilities → experience → work → services → contact */}
