@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 
@@ -15,5 +16,6 @@ $serveSpa = function () {
     return Response::file($indexPath);
 };
 
+Route::get('/sitemap.xml', [SitemapController::class, 'show']);
 Route::get('/', $serveSpa);
 Route::get('/{any}', $serveSpa)->where('any', '^(?!api(?:/|$)|sanctum(?:/|$)|storage(?:/|$)|up$).*$');

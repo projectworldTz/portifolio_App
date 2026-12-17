@@ -19,7 +19,7 @@ export default function Projects() {
 
   return (
     <>
-      <Seo title="Projects" description="Business software built under ProjectWorldTZ: school management, retail POS, photography business management, hotel and logistics systems." />
+      <Seo title="Business Software Projects in Tanzania" description="Business software built by ProjectWorldTZ in Tanzania: school management, retail POS, photography business management, hotel and logistics systems." />
       <PageHeader
         eyebrow="Software portfolio"
         title="Projects and software products."

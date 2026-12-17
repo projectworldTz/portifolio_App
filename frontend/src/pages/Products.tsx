@@ -32,7 +32,7 @@ export default function Products() {
 
   return (
     <>
-      <Seo title="Products" description="Ready-to-use software products available for purchase." />
+      <Seo title="Ready-to-Use Business Software Products" description="Ready-to-use business software products from ProjectWorldTZ in Tanzania, including school, retail and business management systems." />
 
       <section className="py-16">
         <Container>

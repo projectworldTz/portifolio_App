@@ -8,6 +8,7 @@ import ServicesSection from '@/components/cv/ServicesSection'
 import Skeleton from '@/components/ui/Skeleton'
 import { useFetch } from '@/hooks/useFetch'
 import { listServices } from '@/services/serviceCatalog'
+import { PROFILE, SERVICES } from '@/content/profile'
 
 /** Strips stray leading punctuation some entries were saved with (e.g. ".Fits your business"). */
 const cleanBenefit = (text: string) => text.replace(/^[\s.\-•]+/, '')
@@ -17,7 +18,25 @@ export default function Services() {
 
   return (
     <>
-      <Seo title="Services" description="Custom software, business management systems, web applications, systems analysis, database design, process automation, consultation and technical training." />
+      <Seo
+        title="Software Development & Business Systems Services in Tanzania"
+        description="ProjectWorldTZ offers custom software development, business management systems, web applications, systems analysis, database design, process automation, consultation and technical training in Tanzania."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          itemListElement: SERVICES.map((service, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Service',
+              name: service.title,
+              description: service.description,
+              provider: { '@type': 'Organization', name: 'ProjectWorldTZ', url: PROFILE.portfolioUrl },
+              areaServed: { '@type': 'Country', name: 'Tanzania' },
+            },
+          })),
+        }}
+      />
       <PageHeader
         eyebrow="Services"
         title="Practical software and technology services."
